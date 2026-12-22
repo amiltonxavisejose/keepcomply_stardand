@@ -60,7 +60,11 @@ const stepItems = computed(() => (info.value?.steps || []).map((st, idx) => ({
   value: st.key, title: st.label, ok: st.ok, n: idx + 1,
   description: st.ok ? 'Concluída' : 'Pendente'
 })))
-const selectedStep = computed(() => info.value?.steps.find(st => st.key === step.value) || info.value?.steps[0])
+const selectedStep = computed(() => {
+  const steps = info.value?.steps || []
+  const st = steps.find(item => item.key === step.value) || steps[0]
+  return st ? { ...st, n: steps.indexOf(st) + 1 } : null
+})
 const selectedAction = computed(() => actionForStep(selectedStep.value?.key))
 
 watch(() => route.params.id, () => {
@@ -384,7 +388,7 @@ const tabsUi = { root: 'mt-5 gap-4', list: 'w-full overflow-x-auto', trigger: 's
       </div>
     </UCard>
 
-    <UTabs v-model="tab" :items="tabItems" :ui="tabsUi">
+    <UTabs v-model="tab" :items="tabItems" color="neutral" :ui="tabsUi">
       <template #dados>
         <div class="grid gap-4 lg:grid-cols-3">
           <UCard class="lg:col-span-2" :ui="{ header: 'flex items-center justify-between gap-2', body: 'p-4 sm:p-5' }">

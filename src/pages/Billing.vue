@@ -111,7 +111,7 @@ function advanceDemo() {
         :ui="{ body: 'p-4' }"
         :class="idx === cards.length - 1 ? 'col-span-2 lg:col-span-1' : ''"
       >
-        <div class="flex items-start items-center gap-3">
+        <div class="flex items-center gap-3">
           <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-gray-100">
             <UIcon :name="c.icon" class="size-5 text-gray-500" />
           </span>
@@ -156,6 +156,7 @@ function advanceDemo() {
         <template #ref-cell="{ row }">
           <span class="font-mono text-sm font-semibold tracking-wider text-highlighted">{{ row.original.ref }}</span>
         </template>
+        <template #value-cell="{ row }"><span class="whitespace-nowrap font-medium text-highlighted">{{ row.original.value }}</span></template>
         <template #expires-cell="{ row }"><span class="whitespace-nowrap text-gray-600">{{ row.original.expires }}</span></template>
         <template #state-cell="{ row }">
           <StatusBadge kind="payment" :value="row.original.state" />

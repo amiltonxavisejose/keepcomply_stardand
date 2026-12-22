@@ -186,7 +186,7 @@ function print() {
         <template #status-cell="{ row }">
           <div class="min-w-40 space-y-1">
             <StatusBadge kind="match" :value="row.original.status" />
-            <p v-if="row.original.why" class="text-xs leading-relaxed text-gray-600">{{ row.original.why }}</p>
+            <p v-if="row.original.why" class="w-52 max-w-full whitespace-normal text-xs leading-relaxed text-gray-600">{{ row.original.why }}</p>
           </div>
         </template>
         <template #actions-cell="{ row }">

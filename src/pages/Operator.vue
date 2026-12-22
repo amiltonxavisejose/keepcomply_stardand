@@ -163,7 +163,7 @@ const tabsUi = { root: 'my-0 gap-4', list: 'w-full overflow-x-auto', trigger: 's
       </UCard>
     </div>
 
-    <UTabs v-model="tab" :items="tabs" :ui="tabsUi">
+    <UTabs v-model="tab" :items="tabs" color="neutral" :ui="tabsUi">
       <template #organizacoes>
         <div class="space-y-4">
           <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

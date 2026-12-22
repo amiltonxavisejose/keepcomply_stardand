@@ -107,7 +107,7 @@ const cards = computed(() => [
       </UCard>
     </div>
 
-    <UTabs v-model="tab" :items="tabItems" :ui="tabsUi">
+    <UTabs v-model="tab" :items="tabItems" color="neutral" :ui="tabsUi">
       <template #pep>
         <DataTable
           :rows="pepRows"

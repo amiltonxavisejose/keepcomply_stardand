@@ -77,10 +77,10 @@ function submit() {
           </div>
         </div>
 
-        <UForm :id="formId" :state="v" :validate="validate" class="space-y-4" @submit="submit">
+        <UForm :id="formId" :state="v" :validate="validate" :validate-on="['input', 'change']" :validate-on-input-delay="0" class="space-y-4" @submit="submit">
           <div class="grid gap-x-4 gap-y-4 sm:grid-cols-2">
             <template v-for="x in s.form.fields" :key="x.k">
-              <UFormField v-if="x.type === 'checkbox'" :name="x.k" class="sm:col-span-2">
+              <UFormField v-if="x.type === 'checkbox'" :name="x.k" eager-validation class="sm:col-span-2">
                 <UCheckbox v-model="v[x.k]" :label="x.label" />
               </UFormField>
               <UFormField
@@ -89,6 +89,7 @@ function submit() {
                 :label="x.label"
                 :help="x.help"
                 :required="!x.optional"
+                eager-validation
                 :class="x.half ? '' : 'sm:col-span-2'"
               >
                 <USelect

@@ -105,9 +105,11 @@ export function subscribeFlow(s, plan) {
 export function openClientForm(s, x, type, c = {}) {
   const { KC } = x
   const col = type === 'Colectiva'
-  const custom = KC.config.fieldsFor(c, KC.ten()).map(fd => fd.type === 'select'
-    ? sel(fd.key, fd.label, splitOptions(fd.options), c[fd.key] || '', { optional: true, half: true })
-    : f(fd.key, fd.label, { type: fd.type || 'text', value: c[fd.key] ?? '', optional: true, half: true }))
+  const custom = KC.config.fieldsFor(c, KC.ten()).map(fd => {
+    if (fd.type !== 'select') return f(fd.key, fd.label, { type: fd.type || 'text', value: c[fd.key] ?? '', optional: true, half: true })
+    const options = splitOptions(fd.options)
+    return sel(fd.key, fd.label, options, options.includes(c[fd.key]) ? c[fd.key] : undefined, { optional: true, half: true })
+  })
   const fields = [
     f('name', col ? 'Denominação social' : 'Nome completo', { value: c.name || '' }),
     f('nif', 'NIF', { value: c.nif || '', half: true, inputmode: 'numeric' }),
@@ -130,12 +132,12 @@ export function searchFlow(s, x, c) {
   const { KC, go } = x
   const list = KC.mine('clients').filter(x => x.active)
   s.ask('Consultar listas', [
-    sel('client', 'Cliente', [{ label: 'Nenhum cliente associado', value: '' }, ...list.map(c => ({ label: c.name, value: c.id }))], c?.id || ''),
+    sel('client', 'Cliente', [{ label: 'Nenhum cliente associado', value: '_none' }, ...list.map(c => ({ label: c.name, value: c.id }))], c?.id || '_none'),
     f('name', 'Nome a pesquisar', { value: c?.name || '', placeholder: 'Ex.: Santos Joao' }),
     f('dob', 'Data de nascimento', { type: 'date', value: c?.dob || '', optional: true, half: true }),
     f('nation', 'Nacionalidade', { value: c?.type === 'Singular' ? c.country || '' : '', optional: true, half: true })
   ], d => {
-    const k = KC.services.search(d)
+    const k = KC.services.search({ ...d, client: d.client === '_none' ? '' : d.client })
     go('/consultas/' + k.id)
   }, 'Pesquisa aproximada (acentos, ordem dos nomes e grafias). Data de nascimento e nacionalidade ajudam a confirmar a correspondência.', { submitLabel: 'Consultar listas' })
 }
@@ -143,11 +145,11 @@ export function searchFlow(s, x, c) {
 export function ownerFlow(s, KC, clientId, owners) {
   s.ask('Adicionar beneficiário efectivo', [
     f('name', 'Nome (pessoa ou entidade)'),
-    sel('parent', 'Detém participação em / controla', [{ label: 'O próprio cliente', value: '' }, ...owners.map(o => ({ label: o.name, value: o.id }))], ''),
+    sel('parent', 'Detém participação em / controla', [{ label: 'O próprio cliente', value: '_self' }, ...owners.map(o => ({ label: o.name, value: o.id }))], '_self'),
     sel('kind', 'Relação', ['Participação', 'Controlo'], undefined, { half: true }),
     f('pct', 'Percentagem', { type: 'number', min: 0, max: 100, half: true })
   ], d => {
-    KC.services.owner(clientId, d)
+    KC.services.owner(clientId, { ...d, parent: d.parent === '_self' ? '' : d.parent })
     s.msg = { title: 'Beneficiário efectivo registado.', color: 'success' }
   }, 'Não há limite mínimo de 25%: registe também quem controla por outros meios.', { submitLabel: 'Registar beneficiário' })
 }

@@ -150,7 +150,7 @@ const tabsUi = { root: 'my-0 gap-4', list: 'w-full overflow-x-auto', trigger: 's
       </UCard>
     </div>
 
-    <UTabs v-model="tab" :items="tabs" :ui="tabsUi">
+    <UTabs v-model="tab" :items="tabs" color="neutral" :ui="tabsUi">
       <template #matriz>
         <div class="space-y-4">
           <div class="flex flex-wrap items-center gap-2">
