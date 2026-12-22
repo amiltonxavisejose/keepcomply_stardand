@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+:root { color-scheme: light; }
+
+html, body, #app { height: 100%; }
+
+body {
+  background: #fff;
+  color: #18181b;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media print {
+  header, nav, aside, button, [data-slot="footer"], [data-slot="toggle"] { display: none !important; }
+  html, body, #app, [data-slot="root"] { height: auto !important; overflow: visible !important; }
+  main { overflow: visible !important; padding: 0 !important; }
+  .print\:hidden { display: none !important; }
+}
